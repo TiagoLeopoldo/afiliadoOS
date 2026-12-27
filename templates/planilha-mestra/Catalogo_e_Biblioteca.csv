@@ -1,0 +1,6 @@
+Tipo,Codigo,Nome,Status,Ambiente,Objecao,Data_Ultima_Reconferencia,Saldo_Inedito,Preco_Lido_R$,Comissao_Estimada_R$,Etiqueta_Atual,Faixa_Regra,Aparicoes_30d,Status_Clipe_Biblioteca,Acao_Fisica_Clipe,Duracao_Clipe_s,Origem_Clipe,Observacao,Indicador_Resumo,Valor_Resumo
+Produto,{{CODIGO_PILOTO}},{{NOME_PRODUTO_PILOTO}},Ativo,{{AMBIENTE_PILOTO}},{{OBJECAO_PILOTO}},,1,,,[CANAL]_[ID_REEL]_{{CODIGO_PILOTO}},Dentro da faixa,0,Aguardando Piloto Zero,,,,Preencher no Onboarding e reconferir antes de produzir,Ativos,"=COUNTIFS(A2:A500,""Produto"",D2:D500,""Ativo"")"
+,,,,,,,,,,,,,,,,,,Quarentena,"=COUNTIFS(A2:A500,""Produto"",D2:D500,""Quarentena"")"
+,,,,,,,,,,,,,,,,,,Saldo inédito ativo,"=SUMIFS(H2:H500,A2:A500,""Produto"",D2:D500,""Ativo"")"
+,,,,,,,,,,,,,,,,,,Gatilho de garimpo,"=IF(OR(T2<12,T4<10),""DISPARAR lote de 6 para aprovação"",""Não disparar"")"
+Clipe,{{CODIGO_PILOTO}},{{NOME_PRODUTO_PILOTO}},Em fila,{{AMBIENTE_PILOTO}},{{OBJECAO_PILOTO}},,,,,,,,Aguardando Piloto Zero,{{ACAO_FISICA_PILOTO}},,Piloto Zero,"Entra como Aprovado apos QA denso 0,5s e OK do operador",,

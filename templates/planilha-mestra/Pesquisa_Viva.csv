@@ -1,0 +1,15 @@
+Topico,Nivel_Ativacao,Periodicidade_No_Nivel_Atual,Data_Ultima_Verificacao,Proximo_Vencimento,Resultado,Fonte_Primaria,Mudou_Metodologia,Status
+"Preço, frete, vendedor, estoque e link dos ativos",Nível 1,Semanal e no dia da postagem,,,,,Não,Aguardando primeira verificação
+Regras e comissões do marketplace âncora,Nível 1,Semanal,,,,,Não,Aguardando primeira verificação
+Ranking e métricas de Instagram e Threads,Nível 2,"Mensal, inativo no Nível 1",,,,,Não,Inativo neste nível
+Conteúdo engajado e vencedores do nicho,Nível 2,"Mensal, inativo no Nível 1",,,,,Não,Inativo neste nível
+Gancho e retenção,Nível 2,"Mensal, inativo no Nível 1",,,,,Não,Inativo neste nível
+Linguagem de comentários e objeções,Nível 2,"Mensal, inativo no Nível 1",,,,,Não,Inativo neste nível
+Concorrentes emergentes,Nível 2,"Mensal, inativo no Nível 1",,,,,Não,Inativo neste nível
+"Originalidade, publicidade e automação",Nível 2,"Mensal, inativo no Nível 1",,,,,Não,Inativo neste nível
+Horário de postagem pelo horário ativo próprio,Nível 3,"Trimestral, inativo no Nível 1",,,,,Não,Inativo neste nível
+"Técnica de filmagem, edição e exportação",Nível 3,"Trimestral, inativo no Nível 1",,,,,Não,Inativo neste nível
+Estratégia global de canais e marketplaces,Nível 3,"Trimestral, inativo no Nível 1",,,,,Não,Inativo neste nível
+Revisão jurídica de publicidade e imagem,Nível 3,"Trimestral, inativo no Nível 1",,,,,Não,Inativo neste nível
+"Radar crítico: regra ou comissão de marketplace, exigência Meta ou CONAR, quebra de API, créditos do Flow e cobrança do ManyChat",Nível 1,Semanal e alerta imediato ao detectar,,,,,Não,Aguardando primeira verificação
+"Stack técnica de automação: Google Flow, Veo, APIs da Meta, ManyChat, TTS e Python e FFmpeg",Nível 2,"Mensal, inativo no Nível 1 salvo item crítico",,,,,Não,Inativo neste nível salvo crítico

@@ -1,0 +1,5 @@
+name: "verificacao-antes-de-declarar-pronto"
+title: "Verificação antes de declarar pronto"
+description: "Use ao configurar ou auditar canais e perfis, entregar página, documento, planilha ou vídeo, e sempre antes de afirmar que algo está pronto, configurado ou auditado, para conferir item a item no resultado real e listar o que falta ou não deu para verificar."
+category: "Work and knowledge"
+include_in_prompt: true

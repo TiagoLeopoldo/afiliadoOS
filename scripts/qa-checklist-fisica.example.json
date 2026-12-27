@@ -1,0 +1,43 @@
+{
+  "_comentario": "Exemplo de checklist fisico para validar manifesto-v1.example.json em --dry-run. Na producao real, execute python scripts/qa_denso.py para gerar ../qa/qa-checklist-fisica.json.",
+  "versao_schema": "v1",
+  "regra_qa": "Auditoria visual obrigatoria em grade densa a cada 0,5s (16 quadros por clipe de 8s).",
+  "clipes": {
+    "clip1-abertura.mp4": {
+      "produto_identico_ao_anuncio": true,
+      "subpeca_estavel": true,
+      "sem_interpenetracao_mao": true,
+      "escala_e_material_fieis": true,
+      "ancora_continuidade_ok": true,
+      "aprovado_para_corte": true,
+      "janelas_limpas": [[0.0, 8.0]]
+    },
+    "clip2-abertura-alcas.mp4": {
+      "produto_identico_ao_anuncio": true,
+      "subpeca_estavel": true,
+      "sem_interpenetracao_mao": true,
+      "escala_e_material_fieis": true,
+      "ancora_continuidade_ok": true,
+      "aprovado_para_corte": true,
+      "janelas_limpas": [[0.0, 8.0]]
+    },
+    "clip3-mecanismo.mp4": {
+      "produto_identico_ao_anuncio": true,
+      "subpeca_estavel": true,
+      "sem_interpenetracao_mao": true,
+      "escala_e_material_fieis": true,
+      "ancora_continuidade_ok": true,
+      "aprovado_para_corte": true,
+      "janelas_limpas": [[0.0, 8.0]]
+    },
+    "clip4-dobra-trena.mp4": {
+      "produto_identico_ao_anuncio": true,
+      "subpeca_estavel": true,
+      "sem_interpenetracao_mao": true,
+      "escala_e_material_fieis": true,
+      "ancora_continuidade_ok": true,
+      "aprovado_para_corte": true,
+      "janelas_limpas": [[0.0, 8.0]]
+    }
+  }
+}

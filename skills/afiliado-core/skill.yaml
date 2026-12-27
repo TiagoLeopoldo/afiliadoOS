@@ -1,0 +1,5 @@
+name: "afiliado-core"
+title: "AfiliadoOS Core — Roteador e Governança Global"
+description: "Use automaticamente para aplicar governança global, travas humanas, regras anti-alucinação e roteamento inicial no AfiliadoOS: direciona todo projeto novo ou projeto de afiliados já existente na primeira entrada para afiliado-00-onboarding-guiado (Etapa 0.0) e coordena a passagem para as skills especializadas."
+category: "Work and knowledge"
+include_in_prompt: true

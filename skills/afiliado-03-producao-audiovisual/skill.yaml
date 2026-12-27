@@ -1,0 +1,5 @@
+name: "afiliado-03-producao-audiovisual"
+title: "Comitê de Produção Audiovisual IA e QA (Blocos 5 e 6)"
+description: "Use automaticamente nos Blocos 5 e 6 para produzir peças com personagem original IA, Google Flow (Nano Banana + Veo 3.1 Lite), Trava Física de 1 ação por clipe, áudio-primeiro (165-180 PPM), QA denso a 0,5s (qa_denso.py) e montagem determinística (montar_reel.py)."
+category: "Work and knowledge"
+include_in_prompt: true

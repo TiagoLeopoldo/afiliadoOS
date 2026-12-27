@@ -1,0 +1,57 @@
+# Ambientes e caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Segredos, credenciais e configuracoes locais com dados reais
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+secrets/
+
+# Arquivos ativos preenchidos pelo operador durante o uso
+# (remova de comentarios se quiser versionar sua propria operacao em repo privado)
+config/projeto.md
+config/estado-nivel-esteira.md
+config/decisoes-vigentes.md
+config/ata-de-decisoes.md
+
+# Midias pesadas, clipes brutos, renders e pacotes de QA
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+midias/
+clipes/
+renders/
+qa/
+exports/
+tmp/
+
+# Planilhas binarias e backups temporarios
+*.xlsx
+*.bak
+*.tmp
+*.log
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

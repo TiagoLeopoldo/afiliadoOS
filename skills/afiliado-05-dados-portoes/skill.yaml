@@ -1,0 +1,5 @@
+name: "afiliado-05-dados-portoes"
+title: "Comitê de Dados, Planilha Mestra e Portões (Bloco 10)"
+description: "Use automaticamente no Bloco 10 para operar Planilha Mestra (5 abas + Backlog_Evolucao), coleta segura via Graph API em janelas (1h/24h/72h/7d) sem polling, etiquetas determinísticas, mediana e quartis, portões 30/60/90, semáforo e Resumo Semanal Executivo."
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,53 @@
+name: Validate AfiliadoOS
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies (FFmpeg and Noto fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements.txt pyyaml
+
+      - name: Run repository integrity and automated tests
+        run: |
+          python -B scripts/validar_repo.py
+
+      - name: Run headless end-to-end demo render
+        run: |
+          python -B scripts/montar_reel.py --demo --demo-offline --outdir /tmp/afiliado-demo
+
+      - name: Extract last frame and verify generated artifacts
+        run: |
+          python -B scripts/qa_denso.py \
+            --extract-last-frame /tmp/afiliado-demo/piloto-zero-item-exemplo-v1.mp4 \
+            --out /tmp/afiliado-demo/last-frame.png
+
+          for f in \
+            /tmp/afiliado-demo/piloto-zero-item-exemplo-v1.mp4 \
+            /tmp/afiliado-demo/piloto-zero-item-exemplo-v1-capa.jpg \
+            /tmp/afiliado-demo/qa-final-denso.jpg \
+            /tmp/afiliado-demo/relatorio-qa.json \
+            /tmp/afiliado-demo/last-frame.png; do
+            test -s "$f" || { echo "Missing or empty artifact: $f"; exit 1; }
+          done

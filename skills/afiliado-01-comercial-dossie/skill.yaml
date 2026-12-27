@@ -1,0 +1,5 @@
+name: "afiliado-01-comercial-dossie"
+title: "Comitê Comercial, Marketplaces e Dossiê (Blocos 1, 2 e 3)"
+description: "Use automaticamente nos Blocos 1, 2 e 3 para definir meta financeira (Lucro Líquido de Caixa vs Eficiência Operacional), faixa de preço e piso de comissão, entrada de marketplaces por nivel_esteira, Dossiê de 6 Campos, reconferência por gerência de exceção, quarentena de conflitos críticos e gatilho de janela de atribuição."
+category: "Work and knowledge"
+include_in_prompt: true

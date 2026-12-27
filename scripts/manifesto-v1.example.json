@@ -1,0 +1,105 @@
+{
+  "_comentario": "Exemplo generico de manifesto v1 para o montador montar_reel.py. Substitua os caminhos, textos e cortes pelos da sua peca real apos o QA denso em 0,5s.",
+  "slug": "piloto-zero-item-exemplo-v1",
+  "product": "Organizador Dobravel Multiuso 30L (Exemplo)",
+  "format": "produto_unico",
+  "nivel_esteira": "Nivel 1",
+  "approved_roteiro": true,
+  "qa_fisica_aprovado": true,
+  "dynamic_captions": false,
+  "forbidden_terms": [],
+  "qa_checklist_path": "qa-checklist-fisica.example.json",
+  "voice_file": "../audio/narracao-piloto-zero.mp3",
+  "music_file": null,
+  "music_volume": 0.16,
+  "narration_text": "Se o seu armário ou lavanderia já perde espaço com caixa rígida parada no caminho, repara nessa troca. Esse achado de trinta litros abre em segundos pelas alças laterais para organizar o que você precisa, suporta o uso diário leve sem deformar e dobra reto quando esvazia para caber no vão ao lado do móvel. Antes de pedir, só confere as medidas com a trena: a base tem sessenta por quarenta centímetros e continua larga mesmo fechada. Se cabe aí na sua casa, comenta CAIXA que eu envio o link.",
+  "title": "A troca que resolve o espaco apertado",
+  "title_duration_s": 3.0,
+  "cta": "Comenta CAIXA",
+  "cta_start_s": 25.5,
+  "watermark": "@seu_perfil",
+  "cover_timestamp_s": 1.5,
+  "compliance": {
+    "publi": "#publi",
+    "simulacao": "Simulação",
+    "is_ai_generated": true
+  },
+  "overlays": [
+    {
+      "text": "Base 60 x 40 cm",
+      "start": 20.5,
+      "end": 24.0,
+      "position": "upper_mid",
+      "font_size": 56
+    },
+    {
+      "text": "Confere o vao antes",
+      "start": 24.0,
+      "end": 26.5,
+      "position": "upper_mid",
+      "font_size": 56
+    }
+  ],
+  "cuts": [
+    {
+      "clip": "../clipes/clip1-abertura.mp4",
+      "in_sec": 0.0,
+      "out_sec": 2.5
+    },
+    {
+      "clip": "../clipes/clip1-abertura.mp4",
+      "in_sec": 2.5,
+      "out_sec": 4.5
+    },
+    {
+      "clip": "../clipes/clip2-abertura-alcas.mp4",
+      "in_sec": 0.5,
+      "out_sec": 3.5
+    },
+    {
+      "clip": "../clipes/clip3-mecanismo.mp4",
+      "in_sec": 0.0,
+      "out_sec": 3.0
+    },
+    {
+      "clip": "../clipes/clip3-mecanismo.mp4",
+      "in_sec": 3.0,
+      "out_sec": 6.0
+    },
+    {
+      "clip": "../clipes/clip3-mecanismo.mp4",
+      "in_sec": 5.0,
+      "out_sec": 8.0
+    },
+    {
+      "clip": "../clipes/clip4-dobra-trena.mp4",
+      "in_sec": 0.0,
+      "out_sec": 3.0
+    },
+    {
+      "clip": "../clipes/clip1-abertura.mp4",
+      "in_sec": 4.5,
+      "out_sec": 6.5
+    },
+    {
+      "clip": "../clipes/clip4-dobra-trena.mp4",
+      "in_sec": 3.0,
+      "out_sec": 6.0
+    },
+    {
+      "clip": "../clipes/clip4-dobra-trena.mp4",
+      "in_sec": 5.0,
+      "out_sec": 7.5
+    },
+    {
+      "clip": "../clipes/clip1-abertura.mp4",
+      "in_sec": 5.75,
+      "out_sec": 8.0
+    },
+    {
+      "clip": "../clipes/clip1-abertura.mp4",
+      "in_sec": 0.5,
+      "out_sec": 3.0
+    }
+  ]
+}
