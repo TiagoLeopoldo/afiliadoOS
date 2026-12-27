@@ -33,6 +33,18 @@ jobs:
         run: |
           python -B scripts/validar_repo.py
 
+      - name: Test guided installer in isolated temporary workspace
+        run: |
+          python -B scripts/instalar_muse.py \
+            --slug ci-smoke \
+            --modo zero \
+            --workspace /tmp/ci-muse-ws \
+            --nao-interativo \
+            --pular-venv
+          test -s /tmp/ci-muse-ws/goals/ci-smoke/GOAL.md
+          test -s /tmp/ci-muse-ws/goals/ci-smoke/PROMPT_PRONTO_MUSE.txt
+          test -d /tmp/ci-muse-ws/custom-skills/afiliado-core
+
       - name: Run headless end-to-end demo render
         run: |
           python -B scripts/montar_reel.py --demo --demo-offline --outdir /tmp/afiliado-demo
@@ -46,7 +58,7 @@ jobs:
           for f in \
             /tmp/afiliado-demo/piloto-zero-item-exemplo-v1.mp4 \
             /tmp/afiliado-demo/piloto-zero-item-exemplo-v1-capa.jpg \
-            /tmp/afiliado-demo/qa-final-denso.jpg \
+            /tmp/afiliado-demo/qa-final-denso-p1.jpg \
             /tmp/afiliado-demo/relatorio-qa.json \
             /tmp/afiliado-demo/last-frame.png; do
             test -s "$f" || { echo "Missing or empty artifact: $f"; exit 1; }

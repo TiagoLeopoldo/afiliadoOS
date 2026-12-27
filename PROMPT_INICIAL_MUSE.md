@@ -1,11 +1,29 @@
 # Prompt Inicial para Colar no Meta Muse
 
-Antes de enviar sua primeira mensagem ao **Meta Muse**:
-1. Copie `GOAL.template.md` -> `GOAL.md`, `config/`, `scripts/`, `tools/` e `templates/` para a pasta do projeto na VM: `~/workspace/goals/<slug>/`.
-   - **Na OPÇÃO A (Modo Zero):** use um slug provisório (ex.: `~/workspace/goals/afiliado-novo/`) e deixe `{{NOME_PROJETO}}`, `@{{HANDLE}}` e `{{NICHO}}` no `GOAL.md` como **`A definir na Fase 0`** até concluir as Etapas 0.1 e 0.2.
-2. Copie as skills `afiliado-*` de `skills/` para `~/workspace/custom-skills/`.
-   - Confira antes se `~/workspace/custom-skills/verificacao_antes_de_declarar_pronto` já existe na VM; se já existir, **não duplique** `verificacao-antes-de-declarar-pronto`.
-3. **Preencha a pasta do projeto e marque com `X` apenas UMA opção (OPÇÃO A ou OPÇÃO B)** no bloco abaixo, copie tudo e envie ao Muse:
+## Opção 1 (Mais Fácil): Instalação + Início Automático pelo Próprio Chat do Muse
+
+Se você **ainda não instalou os arquivos na VM**, não precisa abrir terminal: basta marcar **OPÇÃO A** ou **OPÇÃO B** no bloco abaixo, copiar e colar direto na primeira mensagem do **Meta Muse**. Ele mesmo clona o repositório, roda `scripts/instalar_muse.py` e inicia a Etapa 0.0:
+
+```text
+Instale e inicie o projeto AfiliadoOS na minha VM do Meta Muse seguindo exatamente esta ordem, sem publicar nada e sem gastar créditos antes da minha aprovação expressa:
+
+1. Em um diretório temporário (ex.: `/tmp/afiliadoOS-src`), clone `https://github.com/TiagoLeopoldo/afiliadoOS.git` e execute o instalador oficial:
+   - Se eu marquei OPÇÃO A abaixo: `python3 scripts/instalar_muse.py --slug afiliado-novo --modo zero --nao-interativo`
+   - Se eu marquei OPÇÃO B abaixo: `python3 scripts/instalar_muse.py --slug meu-projeto-afiliados --modo existente --nao-interativo`
+2. Depois que o instalador concluir, leia `GOAL.md`, `tools/REGISTRY.md`, `config/*.template.md` e as skills `afiliado-core` + `afiliado-00-onboarding-guiado` a partir de `~/workspace/goals/<slug>/` e siga imediatamente para a **Etapa 0.0: Triagem de Modo de Entrada** (conforme a opção marcada abaixo), mantendo o modo **somente leitura** se for OPÇÃO B.
+
+SELEÇÃO DO MODO DE ENTRADA (marque com X apenas UMA opção antes de enviar):
+
+[ ] OPÇÃO A - Quero começar um projeto de afiliados do zero.
+
+[ ] OPÇÃO B - Já tenho um projeto/perfil em andamento e quero diagnóstico somente leitura + acoplamento.
+```
+
+---
+
+## Opção 2: Se Você Já Rodou `bash instalar.sh` na VM
+
+Se você já executou `bash instalar.sh` (ou `python3 scripts/instalar_muse.py`), o instalador gerou o arquivo `PROMPT_PRONTO_MUSE.txt` dentro da pasta do seu Goal. Você pode colar aquele texto ou usar o modelo completo abaixo:
 
 ```text
 Pasta do projeto na VM: ~/workspace/goals/<slug>/  (sugestão para OPÇÃO A: ~/workspace/goals/afiliado-novo/)

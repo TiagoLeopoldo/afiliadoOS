@@ -46,7 +46,7 @@ Nenhum roteiro gera áudio TTS nem consome créditos no Google Flow sem passar p
    O Revisor Crítico pontua cada gancho de **0 a 10** em *concretude*, *clareza visual* e *oralidade natural*, elimina os 2 piores com justificativa de 1 linha e leva apenas o vencedor para o roteiro final.
 3. **Checklist Binário de 5 Cortes Secos** (qualquer "NÃO" veta o roteiro automaticamente):
    - **Gancho nos 3s:** abre direto na dor prática ou na troca concreta, sem frase morna nem clichê genérico ("você já passou por isso?").
-   - **Oralidade natural e TTS seguro:** fala natural, sem jargão teatral ou leitura de ficha técnica; **todos os números, medidas, temperaturas e unidades escritos por extenso no texto enviado ao TTS** (ex.: "trinta litros", "sessenta e um e meio por quarenta e meio centímetros", "quarenta e cinco graus").
+   - **Oralidade natural e TTS seguro (100% em português do Brasil):** fala natural em PT-BR (enquanto os prompts visuais do Google Flow são gerados em inglês e sem fala), sem jargão teatral ou leitura de ficha técnica; **todos os números, medidas, temperaturas e unidades escritos por extenso no texto enviado ao TTS** (ex.: "trinta litros", "sessenta e um e meio por quarenta e meio centímetros", "quarenta e cinco graus").
    - **Sincronia física cena-a-fala (1 a 3s):** cada frase corresponde a 1 ação física simples realmente presente na lista de clipes do pacote (proibido citar cena sem prompt de geração).
    - **Arco de venda sem freio excessivo:** explica o benefício real de cada mecanismo antes de trazer medida/limite em 1 frase objetiva (máx 15% a 20% da duração do vídeo).
    - **CTA único e direto:** 1 única ação clara no fecho (comentar a palavra), sem diluir pedindo "comenta e salva" juntos.

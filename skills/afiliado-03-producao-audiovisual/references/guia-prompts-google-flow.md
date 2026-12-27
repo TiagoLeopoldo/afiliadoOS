@@ -1,6 +1,10 @@
 # Guia de Engenharia de Prompts para Google Flow (Nano Banana + Veo 3.1 Lite)
 
-Use este guia em conjunto com `~/workspace/custom-skills/afiliado-03-producao-audiovisual/SKILL.md`. Todos os prompts enviados ao Google Flow devem ser escritos em **inglês**.
+Use este guia em conjunto com `~/workspace/custom-skills/afiliado-03-producao-audiovisual/SKILL.md`.
+
+> **Regra de Idioma Separado (Obrigatória):**
+> 1. **Prompts enviados ao Google Flow (imagem e vídeo):** **100% em INGLÊS**, com cláusula explícita proibindo qualquer fala ou diálogo em inglês no vídeo (`no spoken words, no English voice, no dialogue, no narration`).
+> 2. **Áudio / Narração do Reel:** gerado **100% em PORTUGUÊS DO BRASIL (PT-BR)** fora do Google Flow via `edge-tts` (`pt-BR-AntonioNeural` ou `pt-BR-FranciscaNeural`, `--rate=+0%`). O `montar_reel.py` descarta automaticamente a faixa de áudio dos clipes brutos do Flow.
 
 ---
 
@@ -32,8 +36,8 @@ Use este guia em conjunto com `~/workspace/custom-skills/afiliado-03-producao-au
 - **End Frame:**
   > Exact same camera angle, lighting, hands, dark-strap watch on left wrist and [ROOM], now with the [PRODUCT] in final state [fully open/latched], hands still gripping only the outer rigid parts with zero finger clipping or pass-through, critical sub-part clearly attached and intact, no text.
 
-### Template E — Clipe de Vídeo (Veo 3.1 Lite, 8s, `Number of outputs = 1`)
+### Template E — Clipe de Vídeo (Veo 3.1 Lite, 8s, `Number of outputs = 1`, em INGLÊS e sem fala)
 - **Plano Aberto (Abertura / Fechamento para Loop):**
-  > Reference image 1 is the person, reference image 2 is the exact [PRODUCT]. Wide vertical 9:16 shot of the bright clean Brazilian [ROOM], the person seen from behind and side wearing neutral streetwear and dark-strap watch on left wrist calmly places the [PRODUCT] into the clear area and steps back leaving space, fixed camera, natural home light, realistic good smartphone photo texture, no talking to camera, no text, 8 seconds.
+  > Reference image 1 is the person, reference image 2 is the exact [PRODUCT]. Wide vertical 9:16 shot of the bright clean Brazilian [ROOM], the person seen from behind and side wearing neutral streetwear and dark-strap watch on left wrist calmly places the [PRODUCT] into the clear area and steps back leaving space, fixed camera, natural home light, realistic good smartphone photo texture, no spoken words, no English voice, no dialogue, no narration, subtle natural room ambience only, no talking to camera, no text, 8 seconds.
 - **Close de Mãos (1 Ação Física Lenta):**
-  > Reference image 1 is the person, reference image 2 is the exact [PRODUCT]. Single slow predictable physical action: close-up of clean hands with dark-strap watch on the left wrist performing [SINGLE ACTION], both hands gripping only [EXACT RIGID POINTS], fingers strictly outside the solid walls, zero clipping or pass-through, [SUB-PART] clearly intact and attached, fixed camera, natural home light, realistic good smartphone photo texture, no talking to camera, no text, 8 seconds.
+  > Reference image 1 is the person, reference image 2 is the exact [PRODUCT]. Single slow predictable physical action: close-up of clean hands with dark-strap watch on the left wrist performing [SINGLE ACTION], both hands gripping only [EXACT RIGID POINTS], fingers strictly outside the solid walls, zero clipping or pass-through, [SUB-PART] clearly intact and attached, fixed camera, natural home light, realistic good smartphone photo texture, no spoken words, no English voice, no dialogue, no narration, subtle natural room ambience only, no talking to camera, no text, 8 seconds.

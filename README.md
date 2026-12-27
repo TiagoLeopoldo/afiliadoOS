@@ -9,7 +9,7 @@ Template completo, genérico, auditado e pronto para rodar na VM Linux do **Meta
 ## 1. Diferenciais Reais do AfiliadoOS
 
 - **Operação ponta a ponta:** cobre desde escolha de nicho, marca e criação de canais até garimpo comercial, roteiro, geração de mídia, publicação e fechamento financeiro mensal (`Lucro Líquido de Caixa` vs `Eficiência Operacional`).
-- **Orçamento inicial zero:** opera sem compra de amostras nos primeiros 60 dias, usa `edge-tts` gratuito e headless em PT-BR (`--rate=+0%`), prioriza créditos diários gratuitos no Google Flow e permite entrega de links no Direct **manualmente (R$ 0)** no Nível 1.
+- **Orçamento inicial zero:** opera sem compra de amostras nos primeiros 60 dias, usa `edge-tts` gratuito e headless em **português do Brasil (PT-BR, `--rate=+0%`)**, prioriza créditos diários gratuitos no Google Flow (**prompts em inglês gerando vídeo sem fala**) e permite entrega de links no Direct **manualmente (R$ 0)** no Nível 1.
 - **Dois modos de entrada oficiais:**
   - **Modo 1 - Começar do Zero (Caminho A):** guia passo a passo do zero absoluto até o **Piloto Zero** e o **Nível 1**.
   - **Modo 2 - Projeto Já Existente (Caminho B):** auditoria estritamente **somente leitura** pelos **6 comitês especialistas** (Blocos 1 a 10), identificando nível real, bloqueadores críticos e plano de acoplamento sem apagar o que já funciona.
@@ -23,7 +23,8 @@ Template completo, genérico, auditado e pronto para rodar na VM Linux do **Meta
 ```text
 v1/
 ├── GOAL.template.md                 # Template do objetivo na VM (~/workspace/goals/<slug>/GOAL.md)
-├── PROMPT_INICIAL_MUSE.md           # Prompt pronto para colar no Meta Muse (OPCAO A ou OPCAO B)
+├── instalar.sh                      # Instalador guiado de 1 comando para a VM do Meta Muse
+├── PROMPT_INICIAL_MUSE.md           # Prompt pronto para colar no Meta Muse (com ou sem terminal)
 ├── README.md                        # Manual completo de instalacao, operacao e arquitetura
 ├── ROADMAP.md                       # Evolucoes planejadas apos v1.1 (evals e visao v2.0)
 ├── RELATORIO_VALIDACAO_V1.md        # Inventario e evidencia de validacao do repositorio
@@ -41,6 +42,7 @@ v1/
 │   ├── afiliado-06-evolucao-automacao/
 │   └── verificacao-antes-de-declarar-pronto/
 ├── scripts/
+│   ├── instalar_muse.py             # Instalador automatico (copia Goal, skills, .venv e gera prompt pronto)
 │   ├── lint_roteiro.py              # Linter deterministico do Portao de Veto Narrativo (Bloco 4)
 │   ├── qa_denso.py                  # Grade 4x4 a cada 0,5s + --extract-last-frame para Start Frame
 │   ├── montar_reel.py               # Montador FFmpeg 1080x1920 + ducking + modo --demo e --dry-run
@@ -88,38 +90,34 @@ Para evitar qualquer confusão entre o repositório público e a sua operação 
 
 ---
 
-## 5. Instalação Passo a Passo na VM Linux do Meta Muse
+## 5. Instalação Fácil e Intuitiva no Meta Muse
 
-1. **Baixe ou clone este repositório** (`v1/`).
-2. **Crie a pasta do projeto (Goal) no Meta Muse:**
-   - Copie `GOAL.template.md` -> `GOAL.md`, `config/`, `scripts/`, `tools/` e `templates/` para `~/workspace/goals/<slug>/`.
-   - **Na OPÇÃO A (Modo Zero):** como você ainda vai definir nicho e nome nas Etapas 0.1 e 0.2, use um slug provisório (ex.: `~/workspace/goals/afiliado-novo/`) e preencha `{{NOME_PROJETO}}`, `@{{HANDLE}}` e `{{NICHO}}` no `GOAL.md` como **`A definir na Fase 0`** até concluir essas duas etapas.
-3. **Instale as dependências Python na VM (compatível com PEP 668 / sem `root`):**
+Você pode instalar o **AfiliadoOS** na VM do Meta Muse de **duas formas** (escolha a mais confortável para você):
+
+### Jeito 1: Sem abrir terminal (direto pelo chat do Meta Muse)
+1. Abra uma nova conversa no **Meta Muse**.
+2. Copie e cole o **"Prompt de Instalação Automática"** de [`PROMPT_INICIAL_MUSE.md`](./PROMPT_INICIAL_MUSE.md), marcando **OPÇÃO A** (do zero) ou **OPÇÃO B** (projeto existente).
+3. O próprio Muse clona o repositório, executa `scripts/instalar_muse.py`, registra as skills sem duplicar `verificacao_antes_de_declarar_pronto`, instala o Python `.venv` e inicia a Etapa 0.0 com você.
+
+### Jeito 2: Em 1 comando no terminal da VM do Meta Muse
+1. Na VM Linux do Muse, rode:
    ```bash
-   cd ~/workspace/goals/<slug>
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r scripts/requirements.txt
+   git clone https://github.com/TiagoLeopoldo/afiliadoOS.git
+   cd afiliadoOS
+   bash instalar.sh
    ```
-   *(Alternativa sem ambiente virtual: `pip install --user -r scripts/requirements.txt`)*  
-   Confirme que `ffmpeg` e `ffprobe` estão no `PATH`:
-   ```bash
-   ffmpeg -version
-   ffprobe -version
-   ```
-4. **Registre as skills no Meta Muse (`~/workspace/custom-skills/`):**
-   - Copie as pastas `afiliado-core` e `afiliado-00-onboarding-guiado` até `afiliado-06-evolucao-automacao` de `skills/` para `~/workspace/custom-skills/`.
-   - **Atenção à skill de verificação:** confira antes se `~/workspace/custom-skills/verificacao_antes_de_declarar_pronto` já existe na VM; **se já existir, não copie `verificacao-antes-de-declarar-pronto`** para não gerar dois títulos duplicados no prompt do Muse.
-   - Mantenha exatamente as 5 chaves nativas em cada `skill.yaml` (`name`, `title`, `description`, `category`, `include_in_prompt: true`).
-5. **Cole o prompt inicial no Meta Muse:**
-   - Abra [`PROMPT_INICIAL_MUSE.md`](./PROMPT_INICIAL_MUSE.md), preencha `Pasta do projeto na VM: ~/workspace/goals/<slug>/`, marque com `X` apenas **OPÇÃO A** ou **OPÇÃO B** e envie a mensagem ao Muse.
-6. **Se marcou OPÇÃO B (Projeto Existente), tenha em mãos:**
-   - Links públicos (Instagram, Threads, Facebook, Canal do WhatsApp) e link/arquivo da página de links;
-   - Marketplaces cadastrados e status de aprovação;
-   - Amostra de 2 a 3 vídeos recentes (ou arquivos `.mp4`/prints anexados na conversa) e catálogo atual;
-   - Métricas reais dos últimos 30 dias. **Nunca envie senhas, CPF, RG ou códigos 2FA.**
-7. **Sobre rotinas agendadas (`templates/crons/`):**
-   - Os arquivos `.template.md` servem de especificação. Para ativar, aprove a criação pelo **agendador nativo do Meta Muse** (copiar `.md` manualmente não agenda tarefas).
+2. O instalador pergunta apenas se você vai começar **do zero** ou com **projeto já existente** e o nome curto da pasta (sugestão: `afiliado-novo`). Ele faz tudo sozinho:
+   - Cria `~/workspace/goals/<slug>/` com `GOAL.md`, `config/`, `scripts/`, `tools/` e `templates/`;
+   - Registra as 8 skills `afiliado-*` em `~/workspace/custom-skills/` (sem duplicar `verificacao_antes_de_declarar_pronto` se já existir na VM);
+   - Cria `.venv` e instala `Pillow`, `openpyxl`, `edge-tts` e `PyYAML`, verificando `ffmpeg`/`ffprobe`;
+   - Roda `scripts/validar_repo.py` e imprime na tela o **Prompt Inicial já preenchido** (salvo também em `PROMPT_PRONTO_MUSE.txt`) para você copiar e colar no Muse.
+
+*(Dica avançada: para instalação não-interativa em 1 linha, use `python3 scripts/instalar_muse.py --slug afiliado-novo --modo zero --nao-interativo`.)*
+
+### Regras rápidas antes de começar
+- **Prompts no Google Flow vs. Áudio:** todos os prompts enviados ao Google Flow (Nano Banana e Veo 3.1 Lite) são escritos **em inglês** e proíbem qualquer fala/voz em inglês no vídeo; já a narração é gerada **100% em português do Brasil (PT-BR)** fora do Flow via `edge-tts` (`--rate=+0%`).
+- **Se marcou OPÇÃO B (Projeto Existente), tenha em mãos:** links públicos (Instagram, Threads, Facebook, WhatsApp), link da página de links, marketplaces cadastrados, 2 a 3 vídeos/roteiros recentes (pode anexar `.mp4` ou prints no chat) e números dos últimos 30 dias. **Nunca envie senhas, CPF, RG ou códigos 2FA.**
+- **Sobre rotinas agendadas (`templates/crons/`):** os arquivos `.template.md` são especificações; para ativar, aprove a criação pelo **agendador nativo do Meta Muse** (copiar `.md` manualmente não agenda tarefas).
 
 ---
 
@@ -141,7 +139,7 @@ Antes mesmo de criar contas, definir nicho ou gastar créditos no Google Flow, v
    O comando cria 4 clipes verticais sintéticos de 8s, gera áudio e trilha com ducking (`sidechaincompress` + `loudnorm`), executa `qa_denso.py` + `lint_roteiro.py` e entrega em `tmp/demo/`:
    - `piloto-zero-item-exemplo-v1.mp4` (`1080x1920`, 30 fps, H.264, AAC 48kHz)
    - `piloto-zero-item-exemplo-v1-capa.jpg`
-   - `qa-final-denso.jpg`
+   - `qa-final-denso-p1.jpg` (e páginas seguintes `p2..pN` da grade 4x4 a cada `0,5s`)
    - `relatorio-qa.json`
 
 3. **Testar extração de `last frame` para continuidade no Google Flow:**

@@ -43,6 +43,7 @@ TEXT_EXTS = {
     ".csv",
     ".html",
     ".txt",
+    ".sh",
     ".gitignore",
 }
 
@@ -62,8 +63,10 @@ REQUIRED_FILES = [
     "PROMPT_INICIAL_MUSE.md",
     "GOAL.template.md",
     "ROADMAP.md",
+    "instalar.sh",
     "tools/REGISTRY.md",
     "templates/pagina-links/index.html",
+    "scripts/instalar_muse.py",
     "scripts/lint_roteiro.py",
     "scripts/qa_denso.py",
     "scripts/montar_reel.py",
@@ -72,6 +75,10 @@ REQUIRED_FILES = [
     "scripts/qa-checklist-fisica.example.json",
     ".github/workflows/validate.yml",
 ]
+
+ALLOWED_PUBLIC_REPO_URLS = (
+    "https://github.com/tiagoleopoldo/afiliadoos",
+)
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
 CPF_RE = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
@@ -141,14 +148,17 @@ def check_privacy(extra_blocked_file: Path | None = None) -> dict:
             errors.append(f"[{rel}] Padrao de CPF detectado.")
 
         for pat_name, pat in GENERIC_SENSITIVE_PATTERNS:
-            if pat_name.startswith("caminho_local_") and fpath.suffix != ".py":
-                # Caminho hardcoded e proibido em scripts .py; evitar tambem em docs
-                pass
-            if pat.search(txt):
+            for match in pat.finditer(txt):
                 # Evitar falso positivo na propria definicao do regex dentro de validar_repo.py
                 if fpath.resolve() == Path(__file__).resolve():
                     continue
+                val_lower = match.group(0).lower()
+                if pat_name == "url_externa_ou_encurtador" and any(
+                    val_lower.startswith(allowed) for allowed in ALLOWED_PUBLIC_REPO_URLS
+                ):
+                    continue
                 errors.append(f"[{rel}] Padrao sensivel '{pat_name}' detectado.")
+                break
 
         for line_no, line in enumerate(txt.splitlines(), 1):
             if UNCLOSED_PLACEHOLDER_RE.search(line):
@@ -463,6 +473,35 @@ def check_code_and_tests() -> dict:
             "price_label",
             lambda m: m.update({"price_label": "R$ 99,90"}),
         )
+
+        # 6d. Teste de fumaca do instalador guiado (instalar_muse.py)
+        inst_ws = tmp / "muse_ws"
+        inst_res = run_subproc(
+            [
+                "scripts/instalar_muse.py",
+                "--slug",
+                "smoke-zero",
+                "--modo",
+                "zero",
+                "--workspace",
+                str(inst_ws),
+                "--nao-interativo",
+                "--pular-venv",
+                "--pular-validacao",
+            ],
+            REPO_ROOT,
+        )
+        if inst_res.returncode != 0:
+            errors.append(f"instalar_muse.py falhou (rc={inst_res.returncode}): {inst_res.stdout} {inst_res.stderr}")
+        else:
+            for expected in (
+                inst_ws / "goals" / "smoke-zero" / "GOAL.md",
+                inst_ws / "goals" / "smoke-zero" / "PROMPT_PRONTO_MUSE.txt",
+                inst_ws / "custom-skills" / "afiliado-core" / "SKILL.md",
+                inst_ws / "custom-skills" / "verificacao-antes-de-declarar-pronto" / "SKILL.md",
+            ):
+                if not expected.exists():
+                    errors.append(f"instalar_muse.py nao gerou arquivo esperado: {expected.name}")
 
     return {
         "name": "Check 6 - Compilacao e Testes Automatizados",
